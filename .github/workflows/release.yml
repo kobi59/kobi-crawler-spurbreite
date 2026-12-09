@@ -63,10 +63,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.version }}
         run: |
-          ls -la dist-release
+          find dist-release -type f -print
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --target "$GITHUB_SHA" \
               --title "KOBI's RC Crawler Spurbreitenrechner $TAG" \
               --notes-file .github/release-notes.md
           fi
-          gh release upload "$TAG" dist-release/* --clobber
+          # Dateien liegen teils in Unterordnern (nsis/, msi/): einzeln hochladen
+          find dist-release -type f \( -name '*.dmg' -o -name '*.exe' -o -name '*.msi' \) -print0 |
+            xargs -0 -I{} gh release upload "$TAG" "{}" --clobber
