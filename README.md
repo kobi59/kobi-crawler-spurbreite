@@ -1,4 +1,4 @@
-# KOBI's RC Crawler Spurbreitenrechner V1.4 – Mac-App (Tauri 2)
+# KOBI's RC Crawler Spurbreitenrechner V1.4 – Programm für Mac und Windows (Tauri 2)
 
 Dieses Projekt verpackt den Spurbreitenrechner als eigenständige Mac-App.
 Der Rechner selbst ist die Datei `dist/index.html`, mit eingebetteter Schrift,
@@ -60,11 +60,15 @@ Systemeinstellungen > Datenschutz & Sicherheit > „Trotzdem öffnen“.
 Ganz ohne Warnung geht es nur mit Apple-Entwicklerkonto (99 $/Jahr),
 Signatur und Notarisierung.
 
-## Ohne eigenen Build: über GitHub
+## Ohne eigenen Build: über GitHub (Mac und Windows)
 
-Projekt in ein GitHub-Repository hochladen, dann unter „Actions“ >
-„Mac-App bauen“ > „Run workflow“. Nach etwa 10–15 Minuten liegt die `.dmg`
-beim Lauf unter „Artifacts“ zum Herunterladen.
+Im Repository unter „Actions“ > „Release bauen“ > „Run workflow“ die Version
+eintragen (z. B. `v1.5`). Nach etwa 15–20 Minuten liegen unter „Releases“
+die Mac-`.dmg` sowie der Windows-Installer (`.exe` und `.msi`) zum Herunterladen.
+
+Windows meldet beim ersten Start eines nicht signierten Programms
+„Der Computer wurde durch Windows geschützt“: „Weitere Informationen“ >
+„Trotzdem ausführen“.
 
 ## Neue Version
 
