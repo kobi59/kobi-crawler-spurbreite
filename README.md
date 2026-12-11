@@ -1,81 +1,67 @@
-# KOBI's RC Crawler Spurbreitenrechner V1.4 – Programm für Mac und Windows (Tauri 2)
+# KOBI's RC Crawler Spurbreitenrechner
 
-Dieses Projekt verpackt den Spurbreitenrechner als eigenständige Mac-App.
-Der Rechner selbst ist die Datei `dist/index.html`, mit eingebetteter Schrift,
-damit er auch ganz ohne Internet gleich aussieht.
+Spurbreite, Gesamtbreite und Einpresstiefe für RC-Crawler von **1:10 bis 1:30** berechnen,
+mit bemaßter Zeichnung in Vorder-, Seiten- und Draufsicht.
 
-## Ordner
+**[⬇ Download für Mac und Windows](https://github.com/kobi59/kobi-crawler-spurbreite/releases/latest)** ·
+**[▶ Im Browser öffnen](https://kobi59.github.io/kobi-crawler-spurbreite/)** ·
+Deutsch · English · Français
 
-    dist/index.html            der Rechner (die App-Oberfläche)
-    src-tauri/tauri.conf.json  Name, Version, Fenstergröße, Symbol
-    src-tauri/icons/           App-Symbole
-    src-tauri/src/main.rs      Start der App (nichts ändern nötig)
-    .github/workflows/         optional: Bauen auf GitHub statt auf dem Mac
+![Screenshot des Spurbreitenrechners](docs/screenshot.png)
 
-## Einmalig auf dem Mac einrichten
+## Funktionen
 
-Terminal öffnen (Programme > Dienstprogramme > Terminal) und nacheinander ausführen:
+- Eingabe von Achsbreite (Nabe zu Nabe), Sechskant-Mitnehmer, Distanzscheiben,
+  Felgendurchmesser und -breite, Einpresstiefe, Reifendurchmesser und -breite, Radstand
+- **Jedes Feld einzeln in mm oder Zoll (″)**, zum Beispiel Felge in 1.9″ und Achse in mm
+- Vorder- und Hinterachse getrennt, mit Vergleichstabelle
+- Technische Zeichnung mit Bemaßung: Vorderansicht mit Schnitt durch die Felge,
+  Seitenansicht und Draufsicht mit Radstand
+- Prüfung gegen eine maximale Breite und Berechnung der passenden Einpresstiefe
+- Rechenweg Schritt für Schritt
+- Vorlagen für 1:10 (2.2″ und 1.9″), 1:12 (1.55″), 1:18, 1:24 und 1:30
+- Läuft offline, Eingaben werden gespeichert
 
-1. Apple-Entwicklerwerkzeuge (Compiler):
+## Installation
 
-       xcode-select --install
+| System | Datei im [Release](https://github.com/kobi59/kobi-crawler-spurbreite/releases/latest) | Hinweis |
+|---|---|---|
+| **Windows 10/11** | `…_x64-setup.exe` | Bei „Der Computer wurde durch Windows geschützt“: „Weitere Informationen“ > „Trotzdem ausführen“ |
+| **Mac** (Apple Silicon und Intel) | `…_universal.dmg` | App in „Programme“ ziehen; erster Start mit Rechtsklick > „Öffnen“ |
+| **Handy, Tablet, Linux** | – | Die [Web-Version](https://kobi59.github.io/kobi-crawler-spurbreite/) im Browser nutzen |
 
-2. Rust installieren (Standard-Auswahl mit Enter bestätigen), danach Terminal neu öffnen:
+Die Warnungen beim ersten Start erscheinen, weil das Programm nicht bei Apple
+bzw. Microsoft signiert ist.
 
-       curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+## So wird gerechnet
 
-3. Tauri-Werkzeug installieren (dauert einige Minuten):
+    Anlagefläche je Seite = Achsbreite ÷ 2 + Mitnehmer + Distanzscheibe
+    Felgenmitte je Seite  = Anlagefläche − Einpresstiefe
+    Spurweite             = 2 × Felgenmitte
+    Gesamtbreite          = Spurweite + Reifenbreite
 
-       cargo install tauri-cli --version "^2" --locked
+Positive Einpresstiefe setzt das Rad nach innen, negative (bei Crawlern üblich) nach außen.
+Die Vorlagen sind typische Richtwerte, keine Herstellerangaben.
 
-## App bauen
+## English
 
-Im Terminal in den Projektordner wechseln (Ordner ins Terminal ziehen fügt den Pfad ein):
+Track width calculator for RC crawlers (1:10 to 1:30) with a dimensioned drawing in front,
+side and top view. Every input can be entered in mm or inches. Download the
+[latest release](https://github.com/kobi59/kobi-crawler-spurbreite/releases/latest) for
+Windows or Mac, or use the [web version](https://kobi59.github.io/kobi-crawler-spurbreite/).
+The language can be switched inside the app.
 
-    cd Pfad/zu/kobi-crawler-spur-tauri/src-tauri
-    cargo tauri build
+## Français
 
-Der erste Build dauert 5–10 Minuten, spätere gehen schneller. Ergebnis:
+Calculateur de voie pour crawlers RC (1:10 à 1:30) avec dessin coté en vue de face, de côté
+et de dessus. Chaque valeur peut être saisie en mm ou en pouces. Télécharger la
+[dernière version](https://github.com/kobi59/kobi-crawler-spurbreite/releases/latest) pour
+Windows ou Mac, ou utiliser la [version web](https://kobi59.github.io/kobi-crawler-spurbreite/).
+La langue se change dans l’application.
 
-    src-tauri/target/release/bundle/macos/KOBI Crawler Spurbreite.app
-    src-tauri/target/release/bundle/dmg/KOBI Crawler Spurbreite_1.4.0_….dmg
+## Selbst bauen und Mitmachen
 
-Die `.app` in den Ordner „Programme“ ziehen, fertig.
+Anleitung zum Bauen der Programme: [docs/BUILD.md](docs/BUILD.md).
+Neue Versionen entstehen über „Actions“ > „Release bauen“.
 
-Für eine App, die auf Apple-Silicon- **und** Intel-Macs läuft:
-
-    rustup target add aarch64-apple-darwin x86_64-apple-darwin
-    cargo tauri build --target universal-apple-darwin
-
-Zum Ausprobieren ohne Bauen (öffnet sofort ein Fenster):
-
-    cargo tauri dev
-
-## Weitergeben an andere
-
-Selbst gebaute Apps starten auf dem eigenen Mac ohne Warnung. Auf anderen Macs
-meldet macOS beim ersten Start „nicht verifizierter Entwickler“. Dann:
-Rechtsklick auf die App > „Öffnen“ > „Öffnen“, oder unter
-Systemeinstellungen > Datenschutz & Sicherheit > „Trotzdem öffnen“.
-Ganz ohne Warnung geht es nur mit Apple-Entwicklerkonto (99 $/Jahr),
-Signatur und Notarisierung.
-
-## Ohne eigenen Build: über GitHub (Mac und Windows)
-
-Im Repository unter „Actions“ > „Release bauen“ > „Run workflow“ die Version
-eintragen (z. B. `v1.5`). Nach etwa 15–20 Minuten liegen unter „Releases“
-die Mac-`.dmg` sowie der Windows-Installer (`.exe` und `.msi`) zum Herunterladen.
-
-Windows meldet beim ersten Start eines nicht signierten Programms
-„Der Computer wurde durch Windows geschützt“: „Weitere Informationen“ >
-„Trotzdem ausführen“.
-
-## Neue Version
-
-1. Neue `index.html` nach `dist/` kopieren.
-2. In `src-tauri/tauri.conf.json` und `src-tauri/Cargo.toml` die Versionsnummer
-   (z. B. `1.5.0`) und den Fenstertitel anpassen.
-3. Neu bauen.
-
-Gespeicherte Eingaben bleiben bei neuen Versionen erhalten, solange der
-`identifier` in `tauri.conf.json` gleich bleibt.
+Lizenz: [MIT](LICENSE) © 2026 KOBI
